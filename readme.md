@@ -49,7 +49,7 @@ make package GDI=../gdi
 `make compare` compares normalized source/text files against Reborn. `make test`
 compiles portable Pascal/C logic and runs host tests. The complete GUI is still being migrated from
 Delphi 1 VCL to the FPC Win16 target; see `docs/toolchains.md`. `make package`
-expects built binaries and uses `gdi/build/INSTALL.EXE`.
+expects built binaries and uses `INSTALL.EXE` (DOS) and `SETUP16.EXE` (Windows) of `gdi/build`, GDI 2.0.
 
 `make doslfn` fetches and checksum-verifies the upstream DOSLFN v0.42a driver,
 its Windows 3.x translator, code-page tables and translations. The source is

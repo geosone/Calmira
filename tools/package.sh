@@ -61,16 +61,19 @@ if [ ! -f "$root/install/archive.txt" ]; then
     exit 1
 fi
 
-if [ ! -f "$gdi/build/INSTALL.EXE" ]; then
-    echo "Missing $gdi/build/INSTALL.EXE; build GDI first." >&2
-    exit 1
-fi
+for installer in INSTALL.EXE SETUP16.EXE; do
+    if [ ! -f "$gdi/build/$installer" ]; then
+        echo "Missing $gdi/build/$installer; build GDI first." >&2
+        exit 1
+    fi
+done
 
 rm -rf "${stage:?}"
 
 mkdir -p "$stage/SYSTEM" "$stage/TRAY" "$stage/DOSLFN/NLS" "$stage/LANG"
 cp "$build/lang/"*.LNG "$build/lang/"*.TIP "$stage/LANG/"
-cp "$gdi/build/INSTALL.EXE" "$stage/"
+# INSTALL.EXE for DOS, SETUP16.EXE for Windows (GDI 2.0): the same INSTALL.INI
+cp "$gdi/build/INSTALL.EXE" "$gdi/build/SETUP16.EXE" "$stage/"
 # The release number comes from the makefile; GDI reads INSTALL.INI in the
 # DOS code page.
 sed "s/^Version=@VERSION@\$/Version=${VERSION:?}/" "$root/install/install.ini" |

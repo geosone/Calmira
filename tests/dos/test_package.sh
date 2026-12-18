@@ -68,7 +68,7 @@ installed="$work/installed/CALMIRA"
 for file in CALMIRA.EXE CALMIRA.HLP COUNTTIP.EXE CTASKMAN.EXE DIREXIST.EXE DOSRUN.EXE \
     EXPLORER.EXE SCRNSAVE.EXE SHOWDESK.EXE WNDHOOKS.DLL LFNPROBE.EXE START.INI TIPS.TXT \
     LANG/de.LNG LANG/en.LNG LANG/de.TIP LANG/pl.TIP TRAY/EXPLORER.ALS \
-    DOSLFN/DOSLFN.COM LICENSE.TXT LICENSES/CTL3D.TXT INSTALL.EXE INSTALL.INI; do
+    DOSLFN/DOSLFN.COM LICENSE.TXT LICENSES/CTL3D.TXT INSTALL.EXE SETUP16.EXE INSTALL.INI; do
     # FAT keeps short names in upper case
     cmp "$package/$file" "$installed/$(printf '%s' "$file" | tr '[:lower:]' '[:upper:]')" ||
         fail "$file differs from the package"
